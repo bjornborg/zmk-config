@@ -14,7 +14,7 @@
     "updateContentCommand": "cd $ZMK_PATH && git pull",
     "containerEnv": {
           // vars for the build scripts
-          "WORKPACE_PATH": "${containerWorkspaceFolder}",
+          "WORKSPACE_PATH": "${containerWorkspaceFolder}",
           "ZMK_PATH": "/zmk",
           "BUILD_SUBFOLDER": "build"
     },

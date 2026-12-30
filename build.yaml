@@ -16,8 +16,8 @@ include:
 # redox
   - board: nrfmicro/nrf52840/zmk
     shield: redox_left
-    # snippet: studio-rpc-usb-uart
-    # cmake-args: -DCONFIG_ZMK_STUDIO=y
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
     artifact-name: redox_left
   - board: nrfmicro/nrf52840/zmk
     shield: redox_right
