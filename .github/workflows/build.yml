@@ -16,18 +16,33 @@ jobs:
 
   release:
     needs: build
-    if: github.ref_type == 'tag' && startsWith(github.ref_name, '1')
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - name: Validate version tag
+        id: version
+        env:
+          VERSION: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Tag must be exactly x.y.z (for example, 1.2.3); got: $VERSION"
+            exit 1
+          fi
+
       - name: Download firmware artifact
+        if: steps.version.outputs.valid == 'true'
         uses: actions/download-artifact@v4
         with:
           name: firmware
           path: firmware
 
       - name: Create release and attach firmware
+        if: steps.version.outputs.valid == 'true'
         uses: softprops/action-gh-release@v2
         with:
           files: firmware/*
