@@ -34,3 +34,6 @@
 .vscode
 
 *.code-workspace
+build
+.west
+nice-view-gem
